@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Wiskundige Assistent voor Leerlingen
+Helpt bij het berekenen van omtrek en oppervlakte van geometrische vormen
+"""
+
+import math
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+def toon_menu():
+    """Toont het hoofdmenu"""
+    print("\n" + "="*50)
+    print("🧮 WISKUNDIGE ASSISTENT")
+    print("="*50)
+    print("\nKies een vorm:")
+    print("1. Cirkel")
+    print("2. Vierkant")
+    print("3. Rechthoek")
+    print("4. Driehoek")
+    print("5. Afsluiten")
+    print("="*50)
+
+def bereken_cirkel():
+    """Berekent omtrek en oppervlakte van een cirkel"""
+    print("\n📐 CIRKEL BEREKENING")
+    print("-"*50)
+    
+    try:
+        straal = float(input("Voer de straal (r) in (in cm): "))
+        
+        if straal <= 0:
+            print("❌ Straal moet groter zijn dan 0!")
+            return
+        
+        # Berekeningen
+        omtrek = 2 * math.pi * straal
+        oppervlakte = math.pi * straal ** 2
+        
+        # Uitleg
+        print("\n📝 STAPSGEWIJZE UITLEG:")
+        print(f"1. Omtrek van een cirkel: O = 2 × π × r")
+        print(f"   O = 2 × {math.pi:.2f} × {straal}")
+        print(f"   O = {omtrek:.2f} cm")
+        print()
+        print(f"2. Oppervlakte van een cirkel: A = π × r²")
+        print(f"   A = {math.pi:.2f} × {straal}²")
+        print(f"   A = {math.pi:.2f} × {straal**2:.2f}")
+        print(f"   A = {oppervlakte:.2f} cm²")
+        
+        # Resultaten
+        print("\n✅ RESULTAAT:")
+        print(f"   Omtrek: {omtrek:.2f} cm")
+        print(f"   Oppervlakte: {oppervlakte:.2f} cm²")
+        
+        # Visualisatie
+        visualiseer = input("\nWil je een tekening zien? (j/n): ").lower()
+        if visualiseer == 'j':
+            teken_cirkel(straal)
+            
+    except ValueError:
+        print("❌ Voer een geldig getal in!")
+
+def bereken_vierkant():
+    """Berekent omtrek en oppervlakte van een vierkant"""
+    print("\n📐 VIERKANT BEREKENING")
+    print("-"*50)
+    
+    try:
+        zijde = float(input("Voer de zijde (z) in (in cm): "))
+        
+        if zijde <= 0:
+            print("❌ Zijde moet groter zijn dan 0!")
+            return
+        
+        # Berekeningen
+        omtrek = 4 * zijde
+        oppervlakte = zijde ** 2
+        
+        # Uitleg
+        print("\n📝 STAPSGEWIJZE UITLEG:")
+        print(f"1. Omtrek van een vierkant: O = 4 × z")
+        print(f"   O = 4 × {zijde}")
+        print(f"   O = {omtrek:.2f} cm")
+        print()
+        print(f"2. Oppervlakte van een vierkant: A = z × z = z²")
+        print(f"   A = {zijde} × {zijde}")
+        print(f"   A = {oppervlakte:.2f} cm²")
+        
+        # Resultaten
+        print("\n✅ RESULTAAT:")
+        print(f"   Omtrek: {omtrek:.2f} cm")
+        print(f"   Oppervlakte: {oppervlakte:.2f} cm²")
+        
+        # Visualisatie
+        visualiseer = input("\nWil je een tekening zien? (j/n): ").lower()
+        if visualiseer == 'j':
+            teken_vierkant(zijde)
+            
+    except ValueError:
+        print("❌ Voer een geldig getal in!")
+
+def bereken_rechthoek():
+    """Berekent omtrek en oppervlakte van een rechthoek"""
+    print("\n📐 RECHTHOEK BEREKENING")
+    print("-"*50)
+    
+    try:
+        lengte = float(input("Voer de lengte (l) in (in cm): "))
+        breedte = float(input("Voer de breedte (b) in (in cm): "))
+        
+        if lengte <= 0 or breedte <= 0:
+            print("❌ Lengte en breedte moeten groter zijn dan 0!")
+            return
+        
+        # Berekeningen
+        omtrek = 2 * (lengte + breedte)
+        oppervlakte = lengte * breedte
+        
+        # Uitleg
+        print("\n📝 STAPSGEWIJZE UITLEG:")
+        print(f"1. Omtrek van een rechthoek: O = 2 × (l + b)")
+        print(f"   O = 2 × ({lengte} + {breedte})")
+        print(f"   O = 2 × {lengte + breedte}")
+        print(f"   O = {omtrek:.2f} cm")
+        print()
+        print(f"2. Oppervlakte van een rechthoek: A = l × b")
+        print(f"   A = {lengte} × {breedte}")
+        print(f"   A = {oppervlakte:.2f} cm²")
+        
+        # Resultaten
+        print("\n✅ RESULTAAT:")
+        print(f"   Omtrek: {omtrek:.2f} cm")
+        print(f"   Oppervlakte: {oppervlakte:.2f} cm²")
+        
+        # Visualisatie
+        visualiseer = input("\nWil je een tekening zien? (j/n): ").lower()
+        if visualiseer == 'j':
+            teken_rechthoek(lengte, breedte)
+            
+    except ValueError:
+        print("❌ Voer een geldig getal in!")
+
+def bereken_driehoek():
+    """Berekent omtrek en oppervlakte van een driehoek"""
+    print("\n📐 DRIEHOEK BEREKENING")
+    print("-"*50)
+    
+    try:
+        basis = float(input("Voer de basis (b) in (in cm): "))
+        hoogte = float(input("Voer de hoogte (h) in (in cm): "))
+        zijde1 = float(input("Voer zijde 1 in (in cm): "))
+        zijde2 = float(input("Voer zijde 2 in (in cm): "))
+        
+        if basis <= 0 or hoogte <= 0 or zijde1 <= 0 or zijde2 <= 0:
+            print("❌ Alle waarden moeten groter zijn dan 0!")
+            return
+        
+        # Berekeningen
+        omtrek = basis + zijde1 + zijde2
+        oppervlakte = 0.5 * basis * hoogte
+        
+        # Uitleg
+        print("\n📝 STAPSGEWIJZE UITLEG:")
+        print(f"1. Omtrek van een driehoek: O = zijde1 + zijde2 + basis")
+        print(f"   O = {zijde1} + {zijde2} + {basis}")
+        print(f"   O = {omtrek:.2f} cm")
+        print()
+        print(f"2. Oppervlakte van een driehoek: A = (b × h) ÷ 2")
+        print(f"   A = ({basis} × {hoogte}) ÷ 2")
+        print(f"   A = {basis * hoogte} ÷ 2")
+        print(f"   A = {oppervlakte:.2f} cm²")
+        
+        # Resultaten
+        print("\n✅ RESULTAAT:")
+        print(f"   Omtrek: {omtrek:.2f} cm")
+        print(f"   Oppervlakte: {oppervlakte:.2f} cm²")
+        
+        # Visualisatie
+        visualiseer = input("\nWil je een tekening zien? (j/n): ").lower()
+        if visualiseer == 'j':
+            teken_driehoek(basis, hoogte)
+            
+    except ValueError:
+        print("❌ Voer een geldig getal in!")
+
+def teken_cirkel(straal):
+    """Tekent een cirkel met labels"""
+    fig, ax = plt.subplots(figsize=(8, 8))
+    
+    cirkel = plt.Circle((0, 0), straal, color='lightblue', ec='darkblue', linewidth=2)
+    ax.add_patch(cirkel)
+    
+    # Straal lijn
+    ax.plot([0, straal], [0, 0], 'r-', linewidth=2, label=f'straal (r) = {straal} cm')
+    ax.plot(0, 0, 'ro', markersize=8)
+    
+    # Labels
+    ax.text(straal/2, 0.2, f'r = {straal} cm', fontsize=12, color='red', 
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    
+    ax.set_xlim(-straal*1.5, straal*1.5)
+    ax.set_ylim(-straal*1.5, straal*1.5)
+    ax.set_aspect('equal')
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    ax.set_title('Cirkel Visualisatie', fontsize=14, fontweight='bold')
+    
+    plt.show()
+
+def teken_vierkant(zijde):
+    """Tekent een vierkant met labels"""
+    fig, ax = plt.subplots(figsize=(8, 8))
+    
+    vierkant = patches.Rectangle((0, 0), zijde, zijde, 
+                                 linewidth=2, edgecolor='darkblue', 
+                                 facecolor='lightblue')
+    ax.add_patch(vierkant)
+    
+    # Labels
+    ax.text(zijde/2, -0.5, f'z = {zijde} cm', fontsize=12, ha='center',
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    ax.text(-0.8, zijde/2, f'z = {zijde} cm', fontsize=12, ha='center', rotation=90,
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    
+    ax.set_xlim(-2, zijde+2)
+    ax.set_ylim(-2, zijde+2)
+    ax.set_aspect('equal')
+    ax.grid(True, alpha=0.3)
+    ax.set_title('Vierkant Visualisatie', fontsize=14, fontweight='bold')
+    
+    plt.show()
+
+def teken_rechthoek(lengte, breedte):
+    """Tekent een rechthoek met labels"""
+    fig, ax = plt.subplots(figsize=(10, 8))
+    
+    rechthoek = patches.Rectangle((0, 0), lengte, breedte, 
+                                  linewidth=2, edgecolor='darkblue', 
+                                  facecolor='lightblue')
+    ax.add_patch(rechthoek)
+    
+    # Labels
+    ax.text(lengte/2, -0.5, f'lengte = {lengte} cm', fontsize=12, ha='center',
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    ax.text(-1, breedte/2, f'breedte = {breedte} cm', fontsize=12, ha='center', rotation=90,
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    
+    ax.set_xlim(-2, lengte+2)
+    ax.set_ylim(-2, breedte+2)
+    ax.set_aspect('equal')
+    ax.grid(True, alpha=0.3)
+    ax.set_title('Rechthoek Visualisatie', fontsize=14, fontweight='bold')
+    
+    plt.show()
+
+def teken_driehoek(basis, hoogte):
+    """Tekent een driehoek met labels"""
+    fig, ax = plt.subplots(figsize=(10, 8))
+    
+    # Driehoek punten
+    driehoek = patches.Polygon([[0, 0], [basis, 0], [basis/2, hoogte]], 
+                               closed=True, linewidth=2, 
+                               edgecolor='darkblue', facecolor='lightblue')
+    ax.add_patch(driehoek)
+    
+    # Hoogte lijn
+    ax.plot([basis/2, basis/2], [0, hoogte], 'r--', linewidth=2, label='hoogte')
+    
+    # Labels
+    ax.text(basis/2, -0.5, f'basis = {basis} cm', fontsize=12, ha='center',
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    ax.text(basis/2 + 0.5, hoogte/2, f'h = {hoogte} cm', fontsize=12,
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
+    
+    ax.set_xlim(-2, basis+2)
+    ax.set_ylim(-2, hoogte+2)
+    ax.set_aspect('equal')
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    ax.set_title('Driehoek Visualisatie', fontsize=14, fontweight='bold')
+    
+    plt.show()
+
+def main():
+    """Hoofdprogramma"""
+    print("\n🎓 Welkom bij de Wiskundige Assistent!")
+    print("Deze assistent helpt je met het berekenen van omtrek en oppervlakte.")
+    
+    while True:
+        toon_menu()
+        
+        try:
+            keuze = input("\nMaak je keuze (1-5): ")
+            
+            if keuze == '1':
+                bereken_cirkel()
+            elif keuze == '2':
+                bereken_vierkant()
+            elif keuze == '3':
+                bereken_rechthoek()
+            elif keuze == '4':
+                bereken_driehoek()
+            elif keuze == '5':
+                print("\n👋 Bedankt voor het gebruiken van de Wiskundige Assistent!")
+                print("Veel succes met je wiskundeoefeningen!")
+                break
+            else:
+                print("❌ Ongeldige keuze! Kies een getal tussen 1 en 5.")
+                
+        except KeyboardInterrupt:
+            print("\n\n👋 Programma afgesloten.")
+            break
+
+if __name__ == "__main__":
+    main()
